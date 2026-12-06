@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Isa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800&family=Lilita+One&family=Fredoka:wght@600;700&family=Outfit:wght@700;800&family=Playfair+Display:ital,wght@1,600&family=Anton&family=Oswald:wght@700&family=Archivo+Black&family=Montserrat:wght@800&family=DM+Serif+Display&family=DM+Serif+Text&family=Dongle:wght@400;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: divertida, confiante, de quem desenha: fala com recrutador sem perder a graça
+   IDEA: a capa do Behance da Isa virando site: azul marinho cheio de estrelas, tomatinhos e o avatar dela
+   PICTURE: avatar grande dentro de uma explosão amarela, com tomates e estrelas flutuando
+   COLOUR and TYPE: marinho domina, amarelo apoia, vermelho tomate pontua; Lilita One nos títulos, Rubik no texto; cada projeto usa a letra da própria marca
+   LAYOUT: início em pôster, dois cartões gigantes; cada projeto ganha a cor da própria marca */
+:root{--navy:#26378a;--navy2:#1c2a70;--yel:#fdb900;--tom:#c92d00;--sky:#0090e0;--off:#f4f1ea;--ink:#1b2350;
+  --disp:"Lilita One","Rubik",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--off);color:var(--ink);font:16px/1.6 "Rubik",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+.word{display:inline-block;white-space:nowrap}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.005em}
+.pj h1,.pj .sec-title h2,.pj .next b{font-family:var(--hf,var(--disp));font-weight:var(--hw,400);font-style:var(--hs,normal)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.nav .brand{display:flex;align-items:center}.nav .brand img{height:38px;width:auto}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-block;padding:9px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}
+.nav ul a:hover,.nav ul a[aria-current=page]{background:var(--yel);color:var(--navy)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(78vh,720px)}
+.hero h1{font-size:clamp(52px,8vw,112px);color:#fff}
+.hero h1 span{color:var(--yel)}
+.hero p{font-size:18px;max-width:34em;color:#dfe4ff}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid currentColor;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-2deg)}
+.btn.y{background:var(--yel);color:var(--navy);border-color:var(--yel)}
+.stage{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
+.stage svg.burst{position:absolute;inset:0;width:100%;height:100%}
+.stage .av{position:absolute;left:14%;top:12%;width:72%;filter:drop-shadow(0 18px 0 rgba(0,0,0,.18))}
+.fl{position:absolute;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}.btn,.card{transition:none}}
+.strip{display:block;width:100%;height:clamp(90px,13vw,190px);object-fit:cover;background:var(--navy)}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.door{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:460px;border-radius:32px;padding:clamp(24px,3vw,40px);text-decoration:none;overflow:hidden;transition:transform .2s}
+
+.door h2{font-size:clamp(40px,5vw,64px)}
+.door p{max-width:22em;margin:.6em 0 0;font-size:17px}
+.door .go{align-self:flex-start;margin-top:20px;background:#fff;color:var(--ink);font-weight:700;padding:12px 20px;border-radius:99px}
+.door.sm{background:var(--yel);color:var(--navy)}
+.door.id{background:var(--tom);color:#fff}
+.fan{position:relative;height:250px;margin-top:18px}
+.fan img{position:absolute;bottom:0;width:38%;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .25s}
+.fan img:nth-child(1){left:2%;transform:rotate(-9deg)}.fan img:nth-child(2){left:31%;transform:rotate(2deg);z-index:2}.fan img:nth-child(3){left:60%;transform:rotate(10deg)}
+.door:hover .fan img:nth-child(1){transform:rotate(-14deg) translateX(-8px)}.door:hover .fan img:nth-child(3){transform:rotate(15deg) translateX(8px)}
+.fan.wide img{width:46%;aspect-ratio:4/3;object-fit:cover}.fan.wide img:nth-child(2){left:27%}.fan.wide img:nth-child(3){left:52%}
+.sec-title{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-title h2{font-size:clamp(36px,4.5vw,56px)}
+.kicker{font-weight:700;font-size:15px;color:var(--tom);margin:0 0 8px}
+/* list pages */
+.phead{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.phead h1{font-size:clamp(48px,7vw,96px)}
+.phead p{max-width:36em;color:#dfe4ff;font-size:18px}
+.phead .deco{position:absolute;right:max(5vw,16px);bottom:-20px;width:clamp(120px,18vw,240px);opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
+.card{display:block;text-decoration:none;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 2px 0 rgba(27,35,80,.08);transition:transform .2s}
+
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--c,#ddd);display:grid;place-items:center}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph.logo img{width:72%;height:auto;object-fit:contain}
+.card .tx{padding:16px 18px 20px}
+.card h3{font-size:26px}
+.card small{display:block;color:#5a6185;font-size:14px;margin-top:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--yel);color:var(--navy);margin-top:10px}
+.group{margin-top:56px}.group:first-child{margin-top:0}
+.group>h2{font-family:"Rubik";font-weight:800;font-size:24px;margin-bottom:6px}
+.group>p{margin:0 0 22px;color:#5a6185}
+/* project page */
+.pj{--pb:var(--navy);--pi:#fff;--pa:var(--yel)}
+.pj .top{background:var(--pb);color:var(--pi)}
+.pj .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pj .top h1{font-size:clamp(44px,6.5vw,88px)}
+.pj .top .lead{font-size:18px;max-width:32em;margin:18px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;margin-bottom:18px;opacity:.85}
+.back:hover{opacity:1}
+.credit{margin-top:22px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.16);border:2px dashed currentColor;font-size:15px;max-width:30em}
+.credit b{display:block}
+.heroimg{border-radius:28px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.2);transform:rotate(2deg)}
+.heroimg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.heroimg.post img{aspect-ratio:4/5}
+.masonry{columns:3 260px;column-gap:20px}
+.masonry button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 20px;break-inside:avoid;cursor:zoom-in;border-radius:16px;overflow:hidden}
+.masonry img{width:100%;height:auto;transition:transform .3s}
+.masonry button:hover img{transform:scale(1.03)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.two h3,.blk h3{font-family:"Rubik";font-weight:800;font-size:22px;margin-bottom:10px}
+.two ul{padding-left:1.1em;margin:0}.two li{margin-bottom:6px}
+.blk{padding-top:clamp(32px,4vw,56px);margin-top:clamp(32px,4vw,56px);border-top:2px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.blk>p{max-width:40em}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.sw div{border-radius:22px;aspect-ratio:1;display:flex;align-items:flex-end;padding:14px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tiles div{border-radius:24px;aspect-ratio:16/10;display:grid;place-items:center;padding:12%}
+.tiles img{max-height:100%;width:auto;object-fit:contain}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.types div{background:#fff;border-radius:24px;padding:24px}
+.types .aa{font-size:72px;line-height:1}
+.types small{color:#5a6185}
+.els{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.els div{background:#fff;border-radius:24px;padding:20px;flex:1 1 180px;display:grid;place-items:center;min-height:200px}
+.els img{max-height:220px;width:auto}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px}
+.next a{flex:1 1 240px;display:block;padding:22px 26px;border-radius:24px;background:var(--navy);color:#fff;text-decoration:none}
+.next a:last-child{text-align:right;background:var(--yel);color:var(--navy)}
+.next a{transition:transform .2s}.next a:hover{transform:translateY(-4px) rotate(-1deg)}.next small{display:block;opacity:.8}.next b{font-family:var(--disp);font-weight:400;font-size:30px}
+/* footer */
+footer{background:var(--navy);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer h2{font-size:clamp(34px,4vw,52px)}
+footer p{color:#dfe4ff;margin:8px 0 0}
+/* stickers e movimento */
+.stk{position:absolute;z-index:3;cursor:pointer;filter:drop-shadow(0 6px 0 rgba(0,0,0,.16));animation:bob 6s ease-in-out infinite;transition:scale .2s}
+.stk:hover{scale:1.12}
+.stk.boing{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
+.stk svg,.stk img{display:block;width:100%;height:auto}
+@keyframes boing{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.35) rotate(-18deg)}60%{transform:scale(.9) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+.top,.phead,.door{position:relative}
+.top .wrap,.phead .wrap{position:relative;z-index:2}
+.rv{opacity:0;translate:0 28px;rotate:-1deg;transition:opacity .6s ease var(--d,0s),translate .6s cubic-bezier(.2,1.3,.4,1) var(--d,0s),rotate .6s ease var(--d,0s),transform .2s ease}
+.rv.in{opacity:1;translate:none;rotate:none}
+#app>*{animation:enter .5s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+.pop{display:inline-block;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{opacity:0;transform:translateY(40%) scale(.4) rotate(-12deg)}}
+.hero h1 .pop:hover{color:var(--sky);transform:translateY(-6px) rotate(-6deg);transition:transform .15s}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0))}
+.door.tilt{transition:transform .2s ease}.door.tilt:hover{--ty:-4px}
+@media(max-width:820px){.top>.stk:nth-of-type(3){display:none}}
+.card.tilt:hover{--ty:-6px}
+.btn:active,.door:active,.card:active,.lbn button:active,.sw div:active{scale:.95}
+.nav .brand img{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.nav .brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.nav ul a{transition:background .2s,color .2s,transform .2s}.nav ul a:hover{transform:translateY(-2px) rotate(-2deg)}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--yel);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+.sw div{cursor:pointer;transition:transform .2s}.sw div:hover{transform:translateY(-6px) rotate(-3deg)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;z-index:60;animation:toast 1.6s ease both;pointer-events:none}
+@keyframes toast{0%{opacity:0;transform:translateY(20px) scale(.8)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
+.spark{position:fixed;width:22px;height:22px;pointer-events:none;z-index:50;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.2);opacity:0}}
+dialog[open] img{animation:zoom .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes zoom{from{transform:scale(.85);opacity:0}}
+.layer{transition:transform .25s ease-out}
+
+.masonry button:hover{transform:rotate(var(--r,-1deg)) scale(1.015)}
+@media (prefers-reduced-motion:reduce){.stk,#app>*,.pop,dialog[open] img,.spark,.toast{animation:none!important}.rv{opacity:1;translate:none;rotate:none;transition:none}.tilt,.layer,.masonry button{transition:none;transform:none}.spark{display:none}}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:94vh}
+dialog::backdrop{background:rgba(16,22,60,.92)}
+dialog img{max-height:86vh;width:auto;margin:auto;border-radius:12px}
+.lbn{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.lbn button{min-width:48px;min-height:48px;border-radius:99px;border:0;background:var(--yel);color:var(--navy);font:700 16px "Rubik";padding:0 18px;cursor:pointer}
+@media(max-width:820px){
+ .hero .wrap,.pj .top .wrap{grid-template-columns:minmax(0,1fr)}
+ .stage{max-width:380px;order:-1}
+ .heroimg{transform:none}
+}
+@media(max-width:640px){
+ .doors,.two{grid-template-columns:minmax(0,1fr)}
+ .door{min-height:400px}
+ .nav ul a{padding:8px 10px;font-size:14px}
+ .masonry{columns:2 140px;column-gap:12px}.masonry button{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#inicio" aria-label="Isa, início"><img src="img/isa/logo.webp" alt="ISA" width="97" height="38"></a>
+  <ul>
+    <li><a href="#inicio" data-r="inicio">Início</a></li>
+    <li><a href="#social-media" data-r="social-media">Social media</a></li>
+    <li><a href="#identidades" data-r="identidades">Identidades visuais</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+<main id="app"><p class="band">Carregando o portfólio da Isa...</p></main>
+<footer id="contato" class="band">
+  <div class="wrap">
+    <div><h2>Bora conversar?</h2><p>Estou procurando estágio em design. Me chama por aqui:</p></div>
+    <div class="btns">
+      <a class="btn y" href="https://www.behance.net/isadorapereira20">Behance</a>
+      <a class="btn" href="https://www.linkedin.com/in/isadora-pereira-silva/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<dialog id="lb" aria-label="Imagem ampliada"><img id="lbi" alt=""><div class="lbn"><button id="lbp" aria-label="Anterior">‹</button><button id="lbc">Fechar</button><button id="lbx" aria-label="Próxima">›</button></div></dialog>
+<script>
+{
+const AG='Grupo Saminina';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seq=(dir,n)=>Array.from({length:n},(_,i)=>`${dir}/${i+1}`);
+const SM=[
+ {id:'gatito',hf:"'Fredoka',sans-serif",hw:700,st:['svg:paw:#ffd24a','svg:heart:#fff','svg:spark:#ffd24a'],name:'Gatito',seg:'Ração para gatos',bg:'#f25fc8',ink:'#fff',acc:'#ffd24a',text:'Criação de identidade visual para social media de uma marca de ração para gatos, com foco na valorização do produto e fortalecimento da presença digital da marca.',imgs:seq('gatito',9)},
+ {id:'dental-care',hf:"'Outfit',sans-serif",hw:800,st:['svg:tooth:#fff','svg:spark:#9fe0ff','svg:dot:#2a49d6'],name:'Dental care',seg:'Consultório odontológico',bg:'#0d1a8a',ink:'#fff',acc:'#eaf6fb',text:'Criação de identidade visual para social media de um consultório odontológico, com foco na valorização dos serviços, fortalecimento da presença digital e construção de uma comunicação mais próxima, profissional e acolhedora.',imgs:seq('dental',9)},
+ {id:'psicologa',hf:"'Playfair Display',serif",hw:600,hs:'italic',st:['svg:leaf:#f2dcc4','svg:leaf:#e9a57f','svg:dot:#f2dcc4'],name:'Psicóloga',seg:'Consultório de psicologia',bg:'#c8693f',ink:'#fff',acc:'#f2dcc4',text:'Desenvolvimento de um visual para redes sociais de uma psicóloga, pensado para transmitir acolhimento e criar uma conexão mais próxima com o público, traduzindo temas emocionais de forma leve e acessível.',imgs:seq('psi',9)},
+ {id:'compare',hf:"'Anton',sans-serif",st:['svg:burst:#ffd400','svg:star:#fff','svg:burst:#e3262f'],name:'Compare',seg:'Supermercado e atacarejo',ag:1,bg:'#1d3fa8',ink:'#fff',acc:'#ffd400',text:'Posts mensais para o Compare Supermercado e o Compare Atacarejo: datas comemorativas, ofertas e campanhas, com títulos grandes e o azul e amarelo da rede.',imgs:[...seq('compare',12),...seq('atacarejo',6)]},
+ {id:'pata-nobre',hf:"'Fredoka',sans-serif",hw:700,st:['svg:paw:#123d6b','svg:heart:#fff','svg:paw:#fff'],name:'Pata Nobre',seg:'Centro veterinário',ag:1,bg:'#9fd8ec',ink:'#123d6b',acc:'#123d6b',text:'Calendário de conteúdo para um centro veterinário, misturando datas do mundo pet, serviços e dicas de cuidado, sempre com muito pet fofo e a paleta azul da marca.',imgs:seq('pata',16)},
+ {id:'pompilio',hf:"'Oswald',sans-serif",hw:700,st:['svg:leaf:#9ad14b','svg:leaf:#d8e86a','svg:dot:#9ad14b'],name:'Pompílio Agrícola',seg:'Insumos agrícolas',ag:1,bg:'#2f4a1f',ink:'#fff',acc:'#9ad14b',text:'Posts para uma revenda de insumos agrícolas que conversa com o produtor rural sobre planejamento de safra, datas do campo e oportunidades de trabalho.',imgs:seq('pompilio',12)},
+ {id:'rocha',hf:"'Archivo Black',sans-serif",st:['svg:stripes:#151515','svg:stripes:#151515','svg:square:#151515'],name:'Rocha Porta Pronta',seg:'Indústria de portas',ag:1,bg:'#ffd400',ink:'#151515',acc:'#151515',text:'Conteúdo técnico para uma fabricante de portas prontas, falando com construtoras e engenheiros com o amarelo e preto da marca.',imgs:seq('rocha',12)},
+ {id:'farma',hf:"'Montserrat',sans-serif",hw:800,st:['svg:cross:#fff','svg:heart:#1d4fd8','svg:dot:#fff'],name:'Farma21 e Compare',seg:'Farmácias',ag:1,bg:'#e8213b',ink:'#fff',acc:'#fff',text:'Carrossel de apresentação para duas farmácias da mesma rede, com uma linha visual única adaptada para cada marca.',imgs:seq('farma',6)}
+];
+const ID=[
+ {id:'angelos',hf:"'DM Serif Display',serif",st:['img:angelos/ramo','img:angelos/frutos','img:angelos/grao-off'],name:'Angelos',seg:'Café especial',bg:'#0e4a42',ink:'#f0ede5',acc:'#da9252',soft:'#f0ede5',cover:'angelos/m-bancada',logo:'angelos/logo-off',hero:'angelos/m-terracota',
+  sobre:'A Angelos é uma marca de café que valoriza a origem dos grãos e o cuidado em cada etapa do processo. Sua proposta é transformar o consumo em uma experiência mais sensorial e significativa.',
+  dir:['Público-alvo: consumidores que valorizam cafés de qualidade e atenção ao processo','Personalidade: sofisticada, envolvente e consistente','Conceito: experiência e valorização da origem'],
+  pal:[['#0e4a42','Verde café'],['#da9252','Caramelo'],['#f0ede5','Creme']],paltx:'A paleta combina três tons principais que constroem uma identidade equilibrada e marcante, reforçando o proposito da marca por meio de contraste e harmonia.',
+  logos:[['angelos/logo-off','#0e4a42'],['angelos/logo-laranja','#f0ede5'],['angelos/logo-verde','#da9252']],
+  type:[['Alhadara','Títulos e destaques','Georgia,serif'],['Acumin','Textos de apoio e leitura','Rubik,sans-serif']],
+  els:['angelos/ramo','angelos/frutos','angelos/grao-verde','angelos/grao2-verde'],elbg:'#f0ede5',eltx:'Os padrões nascem da repetição dos grãos de café. As ilustrações representam a planta do café e seus frutos, reforçando visualmente a origem do produto e aproximando a marca do universo natural.',
+  gal:['angelos/m-sacos','angelos/m-pouch','angelos/m-janela','angelos/m-copo','angelos/m-poster','angelos/m-caixas','angelos/m-cartao','angelos/m-cozinha','angelos/graos-foto']},
+ {id:'flor-de-lara',hf:"'DM Serif Text',serif",st:['img:flor/abelha','img:flor/flor','svg:dot:#ee750a'],name:'Flor de Lara',seg:'Mel e produtos apícolas',bg:'#f1b712',ink:'#2f4a30',acc:'#3e5b3f',soft:'#fff6dc',cover:'flor/m-dois',logo:'flor/logo',hero:'flor/m-mao',
+  sobre:'A Flor de Lara é uma marca natural e artesanal de produtos apícolas, como mel, própolis e pólen. Com foco no cuidado e na valorização do processo artesanal, busca oferecer produtos de qualidade, aproximando o consumidor da origem do alimento e da natureza.',
+  dir:['Público-alvo: pessoas que buscam uma alimentação mais natural e consciente','Personalidade: sensível, orgânica e acolhedora','Conceito: conexão com a natureza e valorização da origem'],
+  pal:[['#3e5b3f','Folha'],['#ee750a','Laranja'],['#f1a00e','Mel'],['#f1b712','Ouro'],['#f1c778','Pólen']],paltx:'A paleta remete ao mel e à natureza, com tons quentes que transmitem doçura e acolhimento, e o verde que reforça a origem natural e artesanal da marca.',
+  logos:[['flor/logo','#fff6dc'],['flor/logo','#f1c778']],
+  type:[['DM Serif Text','Primária','"DM Serif Text",serif'],['Dongle','Secundária','Dongle,sans-serif']],
+  els:[],eltx:'A ilustração é inspirada no universo apícola e na natureza: a abelha, a flor de laranjeira e os galhos com frutos reforçam a origem natural dos produtos.',
+  gal:['flor/m-mesa','flor/m-pote','flor/m-deitado','flor/m-mao','flor/m-dois']},
+ {id:'pommo',hf:"'Outfit',sans-serif",hw:800,st:['img:pommo/tomates','img:pommo/pizza','img:pommo/vinho'],name:'Pommo',seg:'Restaurante italiano',bg:'#067302',ink:'#fff',acc:'#f31529',soft:'#f7efd2',cover:'pommo/m-mesa',logo:'pommo/logo',hero:'pommo/m-fachada',
+  sobre:'Pommo é uma marca de restaurante italiano baseada na experiência à mesa, onde tradição e convivência orientam a identidade. O projeto traduz a cultura gastronômica italiana em uma linguagem visual contemporânea.',
+  dir:['Público-alvo: consumidores que priorizam a experiência completa: ambiente, proposta e qualidade','Personalidade: acolhedora e sofisticada, com comunicação consistente','Conceito: a mesa como espaço de convivência, orientado pela tradição italiana'],
+  pal:[['#161958','Azul noite'],['#067302','Manjericão'],['#a61220','Vinho'],['#f31529','Tomate'],['#f2931d','Laranja'],['#f1b707','Massa']],paltx:'A paleta estrutura a identidade visual da marca, garantindo consistência e reconhecimento ao longo das aplicações. O uso de cores vibrantes reforça a expressividade da marca e sua relação com o universo italiano.',
+  logos:[['pommo/logo','#f7efd2'],['pommo/logo','#ffffff']],
+  type:[['Goldplay Bold','Títulos','Rubik,sans-serif;font-weight:800'],['Goldplay Light','Textos','Rubik,sans-serif;font-weight:300']],
+  els:['pommo/tomates','pommo/pizza','pommo/vinho','pommo/massa','pommo/queijo','pommo/pao'],elbg:'#f7efd2',eltx:'As ilustrações expressivas (tomates e pizza) destacam itens do cardápio e trazem cor e dinamismo. As minimalistas sintetizam clássicos da gastronomia italiana, trazendo leveza e clareza para a identidade.',
+  gal:['pommo/m-fachada','pommo/m-placa','pommo/m-cardapio','pommo/m-capa','pommo/m-menu','pommo/m-mesa','pommo/m-massa','pommo/m-salao','pommo/m-caixa','pommo/m-chef','pommo/m-avental']},
+ {id:'dulce',hf:"'Shrikhand',serif",st:['img:dulce/chef','img:dulce/fatia','svg:star:#fff9ae'],name:'Dulce & Cia',seg:'Confeitaria artesanal',bg:'#f2c9d8',ink:'#4f5c5d',acc:'#ffbb98',soft:'#fff9ae',cover:'dulce/caixa',logo:'dulce/topo',hero:'dulce/caixa',
+  sobre:'Dulce & Cia é uma confeitaria artesanal de doces finos, bolos e cafés especiais. A identidade traz uma confeiteira simpática como mascote e tons pastel que deixam tudo com cara de vitrine de doceria.',
+  dir:['Público-alvo: quem procura doces artesanais para presentear ou comemorar','Personalidade: afetuosa, divertida e caprichosa','Conceito: o carinho de uma receita de família'],
+  pal:[['#7d8b8c','Grafite'],['#bed9df','Azul glacê'],['#f2c9d8','Rosa'],['#ffbb98','Pêssego'],['#fff9ae','Baunilha']],paltx:'Tons pastel inspirados em coberturas e glacês, equilibrados por um cinza que dá peso à tipografia.',
+  logos:[['dulce/topo','#f2c9d8'],['dulce/logos','#bed9df']],
+  type:[['Cogley','Primária','Georgia,serif'],['Gadugi','Secundária','Rubik,sans-serif']],
+  els:[],eltx:'O padrão mistura chapéu de confeiteiro, batedor, bolo e estrelinhas para embalagens e materiais de apoio.',
+  gal:['dulce/padrao','dulce/bolo','dulce/caixa']}
+];
+const SIZES={"isa/logo": [900, 355], "isa/avatar": [600, 510], "isa/starB": [445, 435], "isa/starY2": [409, 401], "isa/tomato": [397, 363], "isa/tomatoes": [545, 470], "isa/capa": [2400, 333], "angelos/logo-off": [721, 220], "angelos/logo-verde": [731, 226], "angelos/logo-laranja": [787, 241], "angelos/grao-verde": [213, 175], "angelos/grao-off": [197, 165], "angelos/grao2-verde": [194, 197], "angelos/grao2-off": [195, 198], "angelos/ramo": [548, 423], "angelos/frutos": [304, 308], "angelos/m-cozinha": [896, 1200], "angelos/m-bancada": [1195, 896], "angelos/m-terracota": [1400, 1050], "angelos/m-caixas": [1400, 933], "angelos/m-cartao": [1400, 933], "angelos/m-janela": [848, 1264], "angelos/graos-foto": [1400, 992], "angelos/m-sacos": [1400, 933], "angelos/m-pouch": [1400, 1178], "angelos/m-copo": [1400, 1050], "angelos/m-poster": [1400, 933], "flor/logo": [693, 458], "flor/paleta": [93, 504], "flor/galho1": [57, 81], "flor/galho2": [71, 67], "flor/galho3": [71, 68], "flor/m-mesa": [848, 1264], "flor/m-pote": [1400, 1050], "flor/m-mao": [1195, 896], "flor/m-dois": [1400, 1050], "flor/m-deitado": [1400, 1050], "pommo/tomates": [249, 352], "pommo/pao": [259, 99], "pommo/massa": [252, 134], "pommo/logo": [800, 146], "pommo/pizza": [235, 126], "pommo/queijo": [269, 195], "pommo/vinho": [230, 294], "pommo/m-caixa": [1400, 1050], "pommo/m-placa": [1400, 1000], "pommo/m-capa": [717, 1969], "pommo/m-menu": [717, 1969], "pommo/m-mesa": [1400, 933], "pommo/m-massa": [896, 1200], "pommo/m-salao": [848, 1264], "pommo/m-fachada": [1400, 2100], "pommo/m-chef": [848, 1264], "pommo/m-avental": [1400, 1400], "pommo/m-cardapio": [1400, 1050], "dulce/topo": [1400, 427], "dulce/logos": [1400, 392], "dulce/padrao": [1400, 514], "dulce/bolo": [1020, 980], "dulce/caixa": [980, 980], "gatito/1": [720, 900], "gatito/2": [720, 900], "gatito/3": [720, 900], "gatito/4": [720, 900], "gatito/5": [720, 900], "gatito/6": [720, 900], "gatito/7": [720, 900], "gatito/8": [720, 900], "gatito/9": [720, 900], "dental/1": [720, 900], "dental/2": [720, 900], "dental/3": [720, 900], "dental/4": [720, 900], "dental/5": [720, 900], "dental/6": [720, 900], "dental/7": [720, 900], "dental/8": [720, 900], "dental/9": [720, 900], "psi/1": [280, 349], "psi/2": [279, 349], "psi/3": [278, 349], "psi/4": [280, 349], "psi/5": [280, 349], "psi/6": [348, 438], "psi/7": [349, 438], "psi/8": [351, 438], "psi/9": [352, 438], "compare/1": [720, 900], "compare/2": [720, 900], "compare/3": [720, 900], "compare/4": [720, 900], "compare/5": [720, 900], "compare/6": [720, 900], "compare/7": [720, 900], "compare/8": [720, 900], "compare/9": [720, 900], "compare/10": [720, 900], "compare/11": [720, 900], "compare/12": [720, 900], "atacarejo/1": [720, 1280], "atacarejo/2": [720, 900], "atacarejo/3": [720, 900], "atacarejo/4": [720, 900], "atacarejo/5": [720, 900], "atacarejo/6": [720, 900], "farma/1": [720, 900], "farma/2": [720, 900], "farma/3": [720, 900], "farma/4": [720, 900], "farma/5": [720, 900], "farma/6": [720, 900], "pata/1": [720, 900], "pata/2": [720, 900], "pata/3": [720, 1280], "pata/4": [720, 1280], "pata/5": [720, 900], "pata/6": [720, 900], "pata/7": [720, 900], "pata/8": [720, 900], "pata/9": [720, 1280], "pata/10": [720, 900], "pata/11": [720, 900], "pata/12": [720, 900], "pata/13": [720, 900], "pata/14": [720, 900], "pata/15": [720, 900], "pata/16": [720, 900], "pompilio/1": [720, 900], "pompilio/2": [720, 900], "pompilio/3": [720, 900], "pompilio/4": [720, 900], "pompilio/5": [720, 900], "pompilio/6": [720, 900], "pompilio/7": [720, 1280], "pompilio/8": [720, 1280], "pompilio/9": [720, 900], "pompilio/10": [720, 1280], "pompilio/11": [720, 1280], "pompilio/12": [720, 1280], "rocha/1": [720, 900], "rocha/2": [720, 1280], "rocha/3": [720, 900], "rocha/4": [720, 900], "rocha/5": [720, 900], "rocha/6": [720, 900], "rocha/7": [720, 900], "rocha/8": [720, 900], "rocha/9": [720, 900], "rocha/10": [720, 900], "rocha/11": [720, 1280], "rocha/12": [720, 900], "gama/1": [720, 1280], "gama/2": [720, 1280], "dulce/chef": [340, 529], "dulce/fatia": [290, 327], "flor/abelha": [131, 120], "flor/flor": [158, 172]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=(p,alt='',cls='')=>{const s=SIZES[p]||[800,1000];return `<img src="img/${p}.webp" alt="${esc(alt)}" width="${s[0]}" height="${s[1]}" loading="lazy" ${cls?`class="${cls}"`:''}>`};
+const app=document.getElementById('app');
+const burst=(fill,pts=12,r1=50,r2=30)=>{let d='';for(let i=0;i<pts*2;i++){const a=Math.PI*i/pts-Math.PI/2,r=i%2?r2+(i%3)*3:r1-(i%4)*4;d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1)}return `<svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path d="${d}Z" fill="${fill}"/></svg>`};
+
+const SV={
+ paw:c=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="20" fill="${c}"/><ellipse cx="22" cy="42" rx="10" ry="13" fill="${c}"/><ellipse cx="40" cy="24" rx="10" ry="13" fill="${c}"/><ellipse cx="62" cy="24" rx="10" ry="13" fill="${c}"/><ellipse cx="79" cy="42" rx="10" ry="13" fill="${c}"/></svg>`,
+ heart:c=>`<svg viewBox="0 0 100 100"><path d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56z" fill="${c}"/></svg>`,
+ spark:c=>`<svg viewBox="0 0 100 100"><path d="M50 2C54 36 64 46 98 50 64 54 54 64 50 98 46 64 36 54 2 50 36 46 46 36 50 2z" fill="${c}"/></svg>`,
+ star:c=>`<svg viewBox="0 0 100 100"><path d="M50 4l13 30 32 3-24 22 7 32-28-17-28 17 7-32L5 37l32-3z" fill="${c}"/></svg>`,
+ burst:c=>burst(c).replace('class="burst" ',''),
+ leaf:c=>`<svg viewBox="0 0 100 100"><path d="M14 90C10 40 40 10 92 8c2 52-30 84-78 82z" fill="${c}"/><path d="M16 88C40 62 58 44 84 18" stroke="rgba(0,0,0,.25)" stroke-width="3" fill="none"/></svg>`,
+ tooth:c=>`<svg viewBox="0 0 100 100"><path d="M26 8c10 0 16 6 24 6s14-6 24-6c14 0 20 14 18 30-2 14-8 22-10 36-2 12-6 22-12 22s-8-10-10-20c-2-8-6-10-10-10s-8 2-10 10c-2 10-4 20-10 20S22 86 20 74C18 60 12 52 10 38 8 22 12 8 26 8z" fill="${c}"/></svg>`,
+ cross:c=>`<svg viewBox="0 0 100 100"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z" fill="${c}"/></svg>`,
+ dot:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${c}"/></svg>`,
+ square:c=>`<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="6" fill="${c}"/></svg>`,
+ stripes:c=>`<svg viewBox="0 0 100 100"><defs><pattern id="pz" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="20" fill="${c}"/></pattern></defs><rect width="100" height="40" y="30" rx="4" fill="url(#pz)"/></svg>`
+};
+const POS=['top:5%;right:3%;width:clamp(70px,9vw,130px)','bottom:-24px;left:47%;width:clamp(56px,7vw,100px);animation-delay:-2s','top:10%;left:44%;width:clamp(34px,4vw,60px);animation-delay:-4s'];
+const stk=(spec,pos)=>{const [k,a,b]=spec.split(':');const inner=k==='img'?`<img src="img/${a}.webp" alt="">`:SV[a](b);return `<span class="stk" style="${pos}" aria-hidden="true">${inner}</span>`};
+const stks=(list,pos=POS)=>list.map((x,i)=>stk(x,pos[i%pos.length])).join('');
+const ISA=['img:isa/starB','img:isa/tomato','svg:spark:#fdb900'];
+function home(){
+ return `<section class="hero band"><div class="wrap">
+  <div>
+   <h1 data-pop>Oi, eu sou a <span>Isa!</span></h1>
+   <p>Sou a Isadora, designer e ilustradora. Gosto de transformar a personalidade de uma marca em cor, forma e detalhe: já criei identidades para café, mel, restaurante e confeitaria, e posts para supermercado, farmácia, pet e agro. Agora quero um estágio para aprender com um time e crescer junto.</p>
+   <div class="btns"><a class="btn y" href="#social-media">Ver social media</a><a class="btn" href="#identidades">Ver identidades visuais</a></div>
+  </div>
+  <div class="stage" id="stage"><div class="layer" data-k="6" style="position:absolute;inset:0">${burst('#fdb900')}</div><div class="layer" data-k="14" style="position:absolute;inset:0">
+   ${im('isa/avatar','Avatar ilustrado da Isa','av')}
+   </div><div class="layer" data-k="26" style="position:absolute;inset:0"><img class="fl" src="img/isa/tomato.webp" alt="" style="width:26%;left:-4%;bottom:2%">
+   <img class="fl" src="img/isa/starB.webp" alt="" style="width:24%;right:-2%;top:-2%;animation-delay:-2s">
+   <img class="fl" src="img/isa/tomatoes.webp" alt="" style="width:24%;right:0;bottom:-2%;animation-delay:-3.5s"></div>
+  </div>
+ </div></section>
+ <img class="strip" src="img/isa/capa.webp" alt="Capa ilustrada da Isa com estrelas, tomates e avatar" loading="lazy">
+ <section class="band"><div class="wrap">
+  <div class="sec-title"><div><p class="kicker">Escolha por onde começar</p><h2>Meus trabalhos</h2></div></div>
+  <div class="doors">
+   <a class="door sm tilt" href="#social-media">${stk('img:isa/tomato','top:16px;right:6%;width:90px')}<div><h2>Social media</h2><p>${SM.length} projetos de posts para marcas de pet, saúde, varejo, agro e indústria.</p></div>
+    <div class="fan">${im('gatito/1','')}${im('pata/2','')}${im('dental/4','')}</div><span class="go">Ver projetos</span></a>
+   <a class="door id tilt" href="#identidades">${stk('svg:spark:#fdb900','top:18px;right:8%;width:64px')}<div><h2>Identidades visuais</h2><p>${ID.length} marcas criadas do zero: logo, cores, tipografia, ilustração e aplicações.</p></div>
+    <div class="fan wide">${im('flor/m-pote','')}${im('angelos/m-sacos','')}${im('pommo/m-mesa','')}</div><span class="go">Ver projetos</span></a>
+  </div>
+ </div></section>`;
+}
+const smCard=p=>`<a class="card tilt rv" href="#${p.id}" style="--c:${p.bg}"><div class="ph">${im(p.imgs[0],'Post de '+p.name)}</div><div class="tx"><h3>${esc(p.name)}</h3><small>${esc(p.seg)}</small>${p.ag?'<span class="tag">Feito na agência</span>':''}</div></a>`;
+function smList(){
+ const own=SM.filter(p=>!p.ag),ag=SM.filter(p=>p.ag);
+ return `<section class="phead band"><div class="wrap"><a class="back" href="#inicio">‹ Início</a><h1>Social media</h1><p>Feeds pensados para cada marca: da ração de gato ao canteiro de obras, cada projeto com sua própria voz visual.</p></div>${stks(ISA)}</section>
+ <section class="band"><div class="wrap">
+  <div class="group"><h2>Projetos de marca</h2><p>Linhas visuais completas que criei para o feed de cada cliente.</p><div class="grid">${own.map(smCard).join('')}</div></div>
+  <div class="group"><h2>Feitos na agência ${AG}</h2><p>Posts que criei enquanto trabalhava na agência de publicidade ${AG}. Redação e revisão: ${AG}.</p><div class="grid">${ag.map(smCard).join('')}</div></div>
+ </div></section>`;
+}
+function idList(){
+ return `<section class="phead band"><div class="wrap"><a class="back" href="#inicio">‹ Início</a><h1>Identidades visuais</h1><p>Marcas inteiras, do conceito ao produto na prateleira: logo, paleta, tipografia, ilustrações e aplicações.</p></div>${stks(['img:isa/tomato','img:isa/starB','svg:spark:#fdb900'])}</section>
+ <section class="band"><div class="wrap"><div class="grid">${ID.map(p=>`<a class="card tilt rv" href="#${p.id}"><div class="ph">${im(p.cover,'Aplicação da marca '+p.name)}</div><div class="tx"><h3>${esc(p.name)}</h3><small>${esc(p.seg)}</small></div></a>`).join('')}</div></div></section>`;
+}
+function nav(list,i,label){
+ const a=list[(i-1+list.length)%list.length],b=list[(i+1)%list.length];
+ return `<div class="next"><a href="#${a.id}"><small>‹ Anterior</small><b>${esc(a.name)}</b></a><a href="#${b.id}"><small>Próximo ›</small><b>${esc(b.name)}</b></a></div>`;
+}
+const gal=imgs=>`<div class="masonry">${imgs.map((p,i)=>`<button class="rv" style="--d:${(i%3)*80}ms;--r:${i%2?1.2:-1.2}deg" data-i="${i}" aria-label="Ampliar imagem ${i+1}">${im(p,'')}</button>`).join('')}</div>`;
+let cur=[];
+function smPage(p,i){
+ cur=p.imgs;
+ return `<article class="pj" style="${hv(p)}"><section class="top band">${stks(p.st)}<div class="wrap">
+  <div><a class="back" href="#social-media">‹ Social media</a><p class="kicker" style="color:inherit;opacity:.8">${esc(p.seg)}</p><h1>${esc(p.name)}</h1><p class="lead">${esc(p.text)}</p>
+  ${p.ag?`<div class="credit"><b>Feito na agência ${AG}</b>Direção de arte e design: Isadora Pereira · Redação e revisão: ${AG}</div>`:''}</div>
+  <div class="heroimg post">${im(p.imgs[1]||p.imgs[0],'Destaque de '+p.name)}</div>
+ </div></section>
+ <section class="band"><div class="wrap"><div class="sec-title"><h2>O feed</h2><p>${p.imgs.length} peças · clique para ampliar</p></div>${gal(p.imgs)}${nav(SM,i)}</div></section></article>`;
+}
+function idPage(p,i){
+ cur=p.gal;
+ const big=`<h1>${esc(p.name)}</h1>`;
+ return `<article class="pj" style="${hv(p)}"><section class="top band">${stks(p.st)}<div class="wrap">
+  <div><a class="back" href="#identidades">‹ Identidades visuais</a><p class="kicker" style="color:inherit;opacity:.8">${esc(p.seg)}</p>${big}<p class="lead">${esc(p.sobre)}</p></div>
+  <div class="heroimg">${im(p.hero,'Aplicação da marca '+p.name)}</div>
+ </div></section>
+ <section class="band" style="background:${p.soft}"><div class="wrap">
+  <div class="two rv"><div><h3>Sobre o projeto</h3><p>${esc(p.sobre)}</p></div><div><h3>Direcionamento</h3><ul>${p.dir.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></div>
+  <div class="blk rv"><h3>Logo</h3><div class="tiles">${p.logos.map(([l,bg])=>`<div style="background:${bg}">${im(l,'Logo '+p.name)}</div>`).join('')}</div></div>
+  <div class="blk rv"><h3>Paleta de cores</h3><p>${esc(p.paltx)}</p><div class="sw">${p.pal.map(([h,n])=>`<div role="button" tabindex="0" data-hex="${h.toUpperCase()}" title="Copiar ${h.toUpperCase()}" style="background:${h};color:${lum(h)>.55?'#1b2350':'#fff'}">${esc(n)}<br>${h.toUpperCase()}</div>`).join('')}</div></div>
+  <div class="blk rv"><h3>Tipografia</h3><div class="types">${p.type.map(([n,r,f])=>`<div><div class="aa" style="font-family:${f}">Aa</div><b>${esc(n)}</b><br><small>${esc(r)}</small></div>`).join('')}</div></div>
+  <div class="blk rv"><h3>Ilustrações e elementos</h3><p>${esc(p.eltx)}</p>${p.els.length?`<div class="els">${p.els.map(e=>`<div style="background:#fff">${im(e,'')}</div>`).join('')}</div>`:''}</div>
+ </div></section>
+ <section class="band"><div class="wrap"><div class="sec-title"><h2>Na prática</h2><p>Aplicações da marca · clique para ampliar</p></div>${gal(p.gal)}${nav(ID,i)}</div></section></article>`;
+}
+const hv=p=>`--pb:${p.bg};--pi:${p.ink};--hf:${p.hf};--hw:${p.hw||400};--hs:${p.hs||'normal'}`;
+function lum(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255}
+function route(){
+ const h=(location.hash||'#inicio').slice(1);
+ if(h==='contato')return;
+ let html,r=h;
+ const si=SM.findIndex(p=>p.id===h),ii=ID.findIndex(p=>p.id===h);
+ if(h==='social-media')html=smList();
+ else if(h==='identidades')html=idList();
+ else if(si>=0){html=smPage(SM[si],si);r='social-media'}
+ else if(ii>=0){html=idPage(ID[ii],ii);r='identidades'}
+ else{html=home();r='inicio'}
+ app.innerHTML=html;
+ fx();
+ document.querySelectorAll('.nav a[data-r]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r)||a.dataset.r===r&&a.setAttribute('aria-current','page'));
+ window.scrollTo(0,0);
+}
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let li=0;
+const show=i=>{li=(i+cur.length)%cur.length;lbi.src=`img/${cur[li]}.webp`};
+app.addEventListener('click',e=>{const b=e.target.closest('.masonry button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(_){}});
+document.getElementById('lbp').onclick=()=>show(li-1);
+document.getElementById('lbx').onclick=()=>show(li+1);
+document.getElementById('lbc').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+function fx(){
+ document.querySelectorAll('[data-pop]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const wd=document.createElement('span');wd.className='word';[...w].forEach(ch=>{const sp=document.createElement('span');sp.className='pop';sp.style.setProperty('--i',i++);sp.textContent=ch;wd.append(sp)});f.append(wd)});c.replaceWith(f)}else walk(c)})};walk(h)});
+ const els=document.querySelectorAll('.rv');
+ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+}
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1700)};
+const sparks=(x,y,cols=['#fdb900','#0090e0','#c92d00','#fff'])=>{if(RM)return;for(let i=0;i<8;i++){const a=i/8*Math.PI*2,r=50+Math.random()*40,d=document.createElement('span');d.className='spark';d.innerHTML=SV.spark(cols[i%cols.length]);d.style.left=(x-11)+'px';d.style.top=(y-11)+'px';d.style.setProperty('--x',Math.cos(a)*r+'px');d.style.setProperty('--y',Math.sin(a)*r+'px');document.body.append(d);setTimeout(()=>d.remove(),850)}};
+app.addEventListener('click',e=>{
+ const st=e.target.closest('.stk');if(st){e.preventDefault();st.classList.remove('boing');void st.offsetWidth;st.classList.add('boing');sparks(e.clientX,e.clientY);return}
+ const sw=e.target.closest('[data-hex]');if(sw){copy(sw.dataset.hex);return}
+ if(e.target.closest('.hero')&&!e.target.closest('a'))sparks(e.clientX,e.clientY);
+});
+app.addEventListener('keydown',e=>{const sw=e.target.closest('[data-hex]');if(sw&&(e.key==='Enter'||e.key===' ')){e.preventDefault();copy(sw.dataset.hex)}});
+async function copy(h){try{await navigator.clipboard.writeText(h);toast(h+' copiado!')}catch(_){toast(h)}}
+if(!RM&&matchMedia('(pointer:fine)').matches){
+ app.addEventListener('pointermove',e=>{
+  const t=e.target.closest('.tilt');
+  document.querySelectorAll('.tilt').forEach(c=>{if(c!==t){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+  if(t){const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');t.style.setProperty('--ry',(x*10).toFixed(2)+'deg')}
+  const st=document.getElementById('stage');if(st){const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;st.querySelectorAll('.layer').forEach(l=>{const k=+l.dataset.k;l.style.transform=`translate(${(x*k).toFixed(1)}px,${(y*k).toFixed(1)}px)`})}
+ });
+ app.addEventListener('pointerleave',()=>document.querySelectorAll('.tilt').forEach(c=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')}));
+}
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
